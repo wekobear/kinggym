@@ -99,6 +99,7 @@ function show() {
   el('h1').textContent = selected.dataset.name;
   el('#raw').href = dir + 'email.html';
   el('#original').href = dir;
+  el('#previous').hidden = selected.hash !== '#v5';
   el('#subject').textContent = '';
   el('#preheader').textContent = '';
   for (const node of [motion, el('#error'), el('#share-url'), el('#notice')]) node.hidden = true;

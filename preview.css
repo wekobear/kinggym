@@ -89,3 +89,6 @@ iframe { border:0; display:block; transform-origin:top left }
   .actions { gap:9px }
   .mode button { padding:0 7px }
 }
+#previous { justify-content:flex-start; width:fit-content; color:var(--muted); font-size:13px }
+#previous:hover { color:var(--accent) }
+#previous svg { width:16px }

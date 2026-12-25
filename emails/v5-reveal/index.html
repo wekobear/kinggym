@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KINGYM · Waitlist 欢迎邮件 · 方案 05</title>
+<style>
+  *{box-sizing:border-box}
+  :root{font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#211e1f;background:#ecebe9}
+  body,p,h1{margin:0}
+  button,a{color:inherit;font:inherit;cursor:pointer}
+  header,.actions,.modes,.title{display:flex;align-items:center}
+  header{background:#fbfaf9;border-bottom:1px solid #dad8d6;justify-content:space-between;gap:8px;padding:13px clamp(15px,3.2vw,48px)}
+  .title{gap:15px;white-space:nowrap}
+  .title strong{letter-spacing:.13em;font-size:15px}
+  h1{font-size:14px;font-weight:550;padding-left:15px;border-left:1px solid #d9d7d4}
+  .actions{gap:14px}
+  .modes{background:#eae8e6;border-radius:9px;padding:3px;gap:2px}
+  button,.mail{font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border:0;background:none;border-radius:7px;white-space:nowrap}
+  button{gap:0;touch-action:manipulation}
+  button[aria-pressed=true]{background:#211e1f;color:white}
+  .mail{border:1px solid #d7d4d1;text-decoration:none;min-height:44px}
+  button[aria-pressed=false]:hover,.mail:hover{background:#dedbd8}
+  :focus-visible{outline:2px solid #8b2536;outline-offset:3px}
+  main{padding:32px 0 48px;display:grid;justify-content:center;align-items:start;grid-template-columns:280px 600px;gap:clamp(36px,5vw,80px)}
+  aside{padding-top:28px}
+  small{font-size:11px;color:#686362;font-weight:550;letter-spacing:1px;display:block;margin-bottom:5px}
+  aside p{text-wrap:balance;font-size:17px;line-height:1.45;letter-spacing:-.2px;margin-bottom:23px}
+  .overline{font:600 12px/1.6 ui-monospace,monospace;color:#7c2836;letter-spacing:.12em;border-bottom:1px solid #cbc7c5;padding-bottom:14px;margin-bottom:24px}
+  section{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding:1px 0 14px}
+  iframe{display:block;margin:0 auto;border:0;outline:1px solid #2015180e;background:#000000}
+  iframe[width="390"]{max-width:100%}
+  @media(min-width:1000px){main:has(iframe[width="390"]){grid-template-columns:260px 390px}aside{position:sticky;top:20px}}
+  @media(max-width:999px){
+    main{display:flex;flex-direction:column;align-items:stretch;padding:20px 0;gap:0}
+    aside{order:2;padding:16px 0;max-width:min(600px,100% - 40px);width:100%;margin:0 auto}
+    main:has(iframe[width="390"]) aside{max-width:min(390px,100% - 40px)}
+    .overline{display:none}
+  }
+  @media(max-width:720px){.title strong,.mail span{display:none}h1{padding:0;border:0}.actions{gap:6px}.mail{width:44px;padding:0}button{padding:0 10px}}
+  @media(max-width:520px){header{padding:10px 12px}.long{display:none}button{min-height:44px}.title{gap:0}main{padding-top:0}section{padding-top:0}.modes{padding:2px}button,.mail{font-size:12px}}
+  @media(max-width:365px){button{padding:0 6px}.mail{width:36px}header{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="title"><strong>KINGYM</strong><h1><span class="long">Waitlist 欢迎邮件 · </span>方案 05</h1></div>
+  <div class="actions">
+    <div class="modes" role="group" aria-label="邮件预览宽度">
+      <button type="button" data-width="390" aria-pressed="true">手机 390<span class="long">px</span></button>
+      <button type="button" data-width="600" aria-pressed="false">桌面 600<span class="long">px</span></button>
+    </div>
+    <a class="mail" href="email.html" target="_blank" rel="noopener" aria-label="打开纯邮件" title="打开纯邮件"><span>纯邮件</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 5H4v15h15v-4M11 13 21 3m-9 0h9v9"/></svg></a>
+  </div>
+</header>
+<main>
+  <aside aria-label="收件箱文案">
+    <div class="overline">05 &nbsp; / &nbsp; WAITLIST</div>
+    <small>邮件主题</small><p id="subject" lang="en">Welcome to KINGYM. Here’s your first glimpse.</p>
+    <small>收件箱预览</small><p id="preview" lang="en">You’re on the waitlist. We’ll lift the veil in the first half of 2027.</p>
+  </aside>
+  <section aria-label="欢迎邮件">
+    <iframe title="KINGYM · Strength takes shape" src="email.html" width="390" height="1100"></iframe>
+  </section>
+</main>
+<script>
+  const mail=document.querySelector('iframe');
+  const buttons=document.querySelectorAll('button[data-width]');
+  const stage=document.querySelector('section');
+  const local=location.protocol==='file:';
+  function fit(){
+    const content=mail.contentDocument?.querySelector('body > table');
+    if(content){
+      const h=Math.ceil(content.getBoundingClientRect().height);
+      if(h && h!==mail.clientHeight) mail.height=h;
+    }
+    else if(local) mail.height=mail.width==='390' ? 1110 : 1500;
+  }
+  function initialize(){
+    const doc=mail.contentDocument;
+    if(doc?.querySelector('#preheader')){
+      document.querySelector('#subject').textContent=doc.title;
+      document.querySelector('#preview').textContent=doc.querySelector('#preheader').textContent;
+      doc.documentElement.style.overflow='hidden';
+      doc.querySelectorAll('a').forEach(a=>{
+        if(a.getAttribute('href').includes('{{')){
+          a.title='预览状态，退订链接将在发送时由邮件平台生成';
+          a.addEventListener('click',e=>e.preventDefault());
+        }else{
+          a.target='_blank';a.rel='noopener';
+        }
+      });
+      new ResizeObserver(fit).observe(doc.querySelector('body > table'));
+    }
+    fit();
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    mail.width=button.dataset.width;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+    stage.scrollLeft=0;
+    mail.getBoundingClientRect();
+    fit();
+  }));
+  window.addEventListener('resize',fit);
+  if(mail.contentDocument?.readyState==='complete' && mail.contentDocument.querySelector('#preheader')) initialize();
+  else mail.addEventListener('load',initialize);
+</script>
+</body>
+</html>
