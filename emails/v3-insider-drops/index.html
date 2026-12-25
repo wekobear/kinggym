@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KINGYM · 方案 03 · 候补名单欢迎邮件</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; background:#efeeeb; font:15px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif; color:#201d1d; }
+    button, select, input { color:inherit; font:inherit; cursor:pointer; }
+    a { color:inherit; }
+    a, button, select, summary { touch-action:manipulation; }
+    :focus-visible { outline:3px solid #b8262b; outline-offset:3px; }
+    h1, h2, p, dl, dd { margin:0; }
+    .wrap { width:min(1056px,calc(100% - 64px)); margin:0 auto; }
+    .mast { background:#fbfaf8; border-bottom:1px solid #dedbd6; }
+    .mast .wrap, .tools, .brand, .open, .copy, .modes, .modes button { display:flex; align-items:center; }
+    .mast .wrap, .tools { justify-content:space-between; }
+    .mast .wrap { min-height:72px; }
+    .brand { gap:18px; }
+    .brand svg { width:144px; display:block; }
+    .brand span { padding-left:18px; border-left:1px solid #c8c3be; color:#595351; font-size:14px; }
+    .open, .copy { gap:8px; min-height:46px; text-decoration:none; font-weight:600; font-size:14px; justify-content:center; }
+    .open:hover { text-decoration:underline; text-underline-offset:4px; }
+    .open svg, .copy svg, .modes svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    main { display:grid; grid-template-columns:minmax(0,364px) minmax(0,600px); justify-content:space-between; gap:40px; align-items:start; padding:36px 0 64px; }
+    .notes { min-width:0; padding-top:8px; }
+    .kicker, dt { font-size:12px; letter-spacing:1.1px; font-weight:650; color:#625b57; }
+    .kicker { color:#a3262c; letter-spacing:1.7px; }
+    h1 { font-size:29px; letter-spacing:-.8px; margin:6px 0 24px; line-height:1.35; }
+    dd { margin:5px 0 18px; font-size:16px; line-height:1.45; }
+    dd:first-of-type { font-weight:600; text-wrap:balance; }
+    .explain { color:#4c4744; font-size:14px; }
+    .prep { margin:20px 0 23px; border-block:1px solid #ccc8c2; }
+    summary { display:flex; min-height:52px; align-items:center; justify-content:space-between; list-style:none; cursor:pointer; font-size:15px; font-weight:600; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:20px; font-weight:400; }
+    details[open] summary::after { content:"−"; }
+    .prep .explain { margin-bottom:16px; }
+    .check { display:grid; grid-template-columns:82px 1fr; gap:10px 8px; align-items:baseline; font-size:13px; margin:0 0 18px; color:#504946; }
+    code { font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:#75272a; overflow-wrap:anywhere; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    select, .copy { border-radius:9px; }
+    select { flex:1 0 126px; padding:0 8px; min-height:46px; background:#fbfaf8; border:1px solid #bab5b0; font-size:14px; }
+    .copy { flex:2 0 auto; background:#211d1e; color:#fff; border:0; padding:0 13px; }
+    .copy:hover, .copy:focus-visible { background:#473f40; }
+    #hint, #local, #tracking { margin-top:10px; color:#625b57; font-size:13px; }
+    #tracking label { display:inline-flex; align-items:center; width:100%; min-height:44px; vertical-align:top; cursor:pointer; }
+    #tracking input { accent-color:#a3262c; }
+    .tools { margin:0 0 16px; gap:12px; }
+    .modes { padding:3px; background:#e1deda; border-radius:12px; }
+    .modes button { border:0; color:#514949; background:none; border-radius:9px; justify-content:center; gap:7px; padding:0 16px; min-height:44px; font-weight:550; font-size:14px; }
+    .modes button[aria-pressed="true"] { background:#fff; box-shadow:0 1px 3px #3220191c; color:#1d1b1b; }
+    #size { font-size:13px; color:#625b57; font-variant-numeric:tabular-nums; }
+    .viewport { min-width:0; }
+    .screen { width:fit-content; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; margin:0 auto; background:#fbf9f5; box-shadow:0 5px 28px #3220190d,0 0 0 1px #32201912; }
+    iframe { border:0; display:block; }
+    #notice { pointer-events:none; }
+    #notice:not(:empty) { position:fixed; top:max(16px,env(safe-area-inset-top)); left:50%; z-index:3; transform:translateX(-50%); background:#211d1e; color:white; padding:12px 19px; border-radius:12px; font-size:14px; width:max-content; max-width:90vw; box-shadow:0 3px 24px #211d1e26; }
+    #manual { width:100%; height:160px; margin-top:12px; }
+    @media(min-width:950px) and (min-height:910px) { .notes { position:sticky; top:20px; } }
+    @media(max-width:1010px) { main { grid-template-columns:minmax(290px,1fr) minmax(0,600px); gap:26px; } .wrap { width:calc(100% - 40px); } }
+    @media(max-width:855px) {
+      .wrap { width:min(100%,600px); }
+      main { display:block; padding:22px 0 0; }
+      .mast .wrap { min-height:60px; }
+      .mast .wrap, .notes, .tools { padding:0 18px; }
+      .brand span { display:none; }
+      .brand svg { width:120px; }
+      .open { font-size:13px; gap:5px; }
+      h1 { font-size:24px; margin-bottom:15px; }
+      dd { font-size:15px; margin:3px 0 11px; }
+      .prep { margin:14px 0; }
+      .copy { padding:0 10px; font-size:13px; }
+      select { font-size:13px; min-width:0; flex-basis:114px; }
+      .tools { margin:18px 0 12px; }
+      .modes button { padding:0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <div class="brand">
+        <!-- Official wordmark from the PR demo -->
+        <svg role="img" aria-label="KINGYM" viewBox="0 0 1826.14 152.42" fill="currentColor">
+    <path d="M249.29 0 L201.44 0 C196.7 0 192.07 1.39 188.12 3.99 L30.33 107.87 L30.33 0 L0 0 L0 142.45 L32.92 142.45 L249.29 0"/>
+    <path d="M159.15 78.15 L131.77 96.17 L191.71 138 C195.97 140.9 201 142.45 206.15 142.45 L252.5 142.45 L159.15 78.15"/>
+    <path d="M345.49 0H376.83V142.45H345.49Z"/>
+    <path d="M1437.72 0 C1432.84 0 1428.06 1.39 1423.94 4.02 L1329.97 63.88 L1236 4.02 C1231.88 1.39 1227.1 0 1222.22 0 L1173.28 0 L1314.8 90.15 L1314.8 142.45 L1345.15 142.45 L1345.15 90.14 L1486.66 0 L1437.72 0"/>
+    <path d="M1561.31 142.41 L1591.52 142.41 L1591.52 82.26 L1561.31 49.42 L1561.31 142.41"/>
+    <path d="M1807.46 0 C1798.29 0 1789.56 3.94 1783.49 10.81 L1698.12 107.37 L1608.87 10.34 C1602.81 3.75 1594.27 0 1585.32 0 L1558.34 0 L1698.57 152.42 L1795.93 42.33 L1795.93 142.41 L1826.14 142.41 L1826.14 0 L1807.46 0"/>
+    <path d="M505.5 142.45 L535.82 142.45 L535.82 64.76 L505.5 44.79 L505.5 142.45"/>
+    <path d="M713.67 107.87 L556.24 4.22 C552.06 1.47 547.15 0 542.14 0 L494.75 0 L711.07 142.45 L744 142.45 L744 0 L713.67 0 L713.67 107.87"/>
+    <path d="M1022.85 61.06 L1022.85 61.06 C1031.68 79.58 1050.37 91.37 1070.89 91.37 L1070.89 91.37 L1070.89 112.09 L899.38 112.09 L899.38 30.33 C899.38 30.32 899.38 30.32 899.38 30.32 L1053.04 30.32 C1073.58 30.32 1092.29 18.53 1101.15 0 L894.68 0 C880.52 0 869.04 11.48 869.04 25.64 L869.04 116.77 C869.04 130.93 880.51 142.4 894.67 142.41 L1099.88 142.45 L1099.88 61.06 L1022.85 61.06"/>
+  </svg>
+        <span>候补名单欢迎邮件</span>
+      </div>
+      <a class="open" href="email.html" target="_blank" rel="noopener noreferrer">新窗口打开纯邮件
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="notes" aria-labelledby="title">
+      <p class="kicker">方案 03 &nbsp; / &nbsp; WAITLIST</p>
+      <h1 id="title">早鸟权益与月度预告</h1>
+      <dl>
+        <dt>推荐主题 · Subject Line</dt>
+        <dd lang="en">You’re on the KINGYM waitlist. Here’s what’s next.</dd>
+        <dt>预览文案 · Preheader</dt>
+        <dd lang="en">Get first access in May and a monthly look at Atlas and SD60, starting in February.</dd>
+      </dl>
+
+      <details class="prep" open>
+        <summary>留存设计与发送前确认</summary>
+        <p class="explain">1 月先确认入列和优先预售资格。2 月看 Atlas 折叠结构，3 月看动作实测，4 月读首批反馈。读者可以提名想看的动作，也可以邀请搭子一起等 5 月预售。</p>
+        <div class="check">
+          <span>早鸟权益</span><code>[Early-Bird Benefit TBD]</code>
+          <span>教练试用</span><code>[AI Coaching Trial TBD]</code>
+          <span>邮寄地址</span><code>[Company Mailing Address TBD]</code>
+          <span>邀请链接</span><code>{{ referral_url|default:<wbr>'https://www.kingym.com/' }}</code>
+          <span>退订链接</span><code>{{ unsubscribe_url }}</code>
+        </div>
+      </details>
+
+      <div class="actions">
+        <select id="format" aria-label="复制源码格式">
+          <option value="raw">原始 HTML</option>
+          <option value="klaviyo">Klaviyo</option>
+          <option value="shopify">Shopify Email</option>
+        </select>
+        <button id="copy" type="button" class="copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg>
+          复制邮件 HTML 源码
+        </button>
+      </div>
+      <div id="tracking" hidden><label><input type="checkbox" id="track"> Shopify 已开启邮件打开追踪</label></div>
+      <p id="hint"></p>
+      <p id="local" hidden>本地文件模式下，首次复制时请在浏览器中选择同目录的 email.html。</p>
+      <input type="file" id="file" accept=".html" hidden>
+      <textarea id="manual" aria-label="邮件 HTML 源码" readonly hidden></textarea>
+    </section>
+
+    <section class="viewport" aria-label="邮件预览">
+      <div class="tools">
+        <div class="modes" role="group" aria-label="预览尺寸">
+          <button type="button" data-width="600" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>PC 桌面
+          </button>
+          <button type="button" data-width="390" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 19h2"/></svg>MO 手机
+          </button>
+        </div>
+        <output id="size">600 px</output>
+      </div>
+      <div class="screen"><iframe title="KINGYM 欢迎邮件" src="email.html" width="600" height="860"></iframe></div>
+    </section>
+  </main>
+  <div id="notice" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const frame = $('iframe');
+    const modes = document.querySelectorAll('[data-width]');
+    const local = location.protocol === 'file:';
+    const compact = matchMedia('(max-width: 855px)').matches;
+    const format = $('#format');
+    let width = compact ? 390 : 600;
+    let timer;
+
+    if (compact) $('.prep').open = false;
+    $('#local').hidden = !local;
+
+    function notify(text) {
+      clearTimeout(timer);
+      $('#notice').textContent = text;
+      timer = setTimeout(() => { $('#notice').textContent = ''; }, 3200);
+    }
+
+    function fit() {
+      if (!frame.isConnected) return;
+      frame.width = width;
+      frame.height = frame.contentDocument?.body?.offsetHeight || 860;
+      $('#size').textContent = width + ' px';
+      for (const button of modes) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.width) === width));
+      }
+    }
+
+    for (const button of modes) {
+      button.addEventListener('click', () => {
+        width = Number(button.dataset.width);
+        $('.screen').scrollLeft = 0;
+        fit();
+      });
+    }
+    function ready() {
+      const doc = frame.contentDocument;
+      if (doc?.body) {
+        new ResizeObserver(fit).observe(doc.body);
+        // Keep unresolved template links in the preview from navigating to a local 404.
+        doc.addEventListener('click', event => {
+          const href = event.target.closest('a')?.getAttribute('href');
+          if (!href?.startsWith('{{')) return;
+          event.preventDefault();
+          notify(href.includes('referral_url') ? '邀请链接待接入，默认指向 KINGYM 官网。' : '退订链接由发送平台生成。');
+        });
+      }
+      fit();
+    }
+    frame.addEventListener('load', ready);
+    if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.URL !== 'about:blank') ready();
+    new ResizeObserver(fit).observe($('.viewport'));
+    fit();
+
+    const hints = {
+      raw: '原稿包含离线图片。发送时请选择对应平台，替换三处 TBD，并用测试邮件核对邀请和退订链接。',
+      klaviyo: '使用官网图片、个人属性 referral_url 和 {% unsubscribe_link %}。请替换三处 TBD 并预览测试联系人。',
+      shopify: '使用官网图片和 {{ unsubscribe_url }}。确认 referral_url 可用或替换为邀请页网址，再补全三处 TBD。'
+    };
+    function describeFormat() {
+      $('#hint').textContent = hints[format.value];
+      $('#tracking').hidden = format.value !== 'shopify';
+      $('#manual').hidden = true;
+    }
+    format.addEventListener('change', describeFormat);
+    describeFormat();
+
+    // Always read the real document so edits to the email carry over to the clipboard.
+    let source;
+    if (!local) {
+      source = fetch('email.html', {cache:'no-store'}).then(response => {
+        if (!response.ok) throw new Error('email.html');
+        return response.text();
+      }).catch(() => '');
+    }
+
+    function output(html) {
+      if (format.value === 'raw') return html;
+      // Strip offline candidates, retaining absolute HTTPS image sources for email clients.
+      html = html.replace(/\s*<link rel="icon" href="data:,">/, '').replace(/\s+srcset="data:[^"]+"/g, '').replace(/\s*<!-- The PR demo images .*?-->/, '');
+      if (format.value === 'klaviyo') {
+        return html.replaceAll('{{ unsubscribe_url }}', '{% unsubscribe_link %}')
+          .replaceAll('{{ referral_url|', '{{ person.referral_url|');
+      }
+      return $('#track').checked ? html.replace('</body>', '{{ open_tracking_block }}\n</body>') : html;
+    }
+
+    async function copySource() {
+      if (!source) { $('#file').click(); return; }
+      const raw = await source;
+      if (!raw) { notify('无法读取 email.html，请选择同目录的邮件文件。'); source = null; return; }
+      const html = output(raw);
+      const area = $('#manual');
+      area.hidden = true;
+      try {
+        await navigator.clipboard.writeText(html);
+      } catch {
+        area.value = html;
+        area.hidden = false;
+        area.select();
+        if (!document.execCommand('copy')) { notify('浏览器限制复制，请手动复制已选中的源码。'); return; }
+        area.hidden = true;
+        $('#copy').focus();
+      }
+      notify('已复制 ' + format.selectedOptions[0].text + ' 源码');
+    }
+
+    $('#file').addEventListener('change', event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.name !== 'email.html') { notify('请选择 email.html'); return; }
+      source = file.text();
+      $('#local').hidden = true;
+      copySource();
+    });
+    $('#copy').addEventListener('click', copySource);
+  </script>
+</body>
+</html>

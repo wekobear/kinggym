@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>KINGYM Waitlist 欢迎邮件 · 方案 2 纯文本信 · 本地预览</title>
+<!--
+  本地预览壳，只读展示同目录的 email.html（唯一事实来源，改内容请改 email.html）。
+  · 经本地 HTTP 服务打开：实时读取 email.html，可切换示例数据，直接复制源码。
+  · 直接双击（file://）打开：预览同样是实时文件；因浏览器禁止页面读取本地文件，点「复制」时会请你选择一次 email.html。
+-->
+<style>
+  :root {
+    --bg: #e9e7e3;
+    --panel: #ffffff;
+    --ink: #1c1b1b;
+    --muted: #5b5956;
+    --line: #dcd9d4;
+    --soft: #f2f1ee;
+    --red: #b8262b;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  .top { order: 1; } .toolbar { order: 2; } .workspace { order: 3; } .meta { order: 4; border-top: 1px solid var(--line); }
+  h1, h2, p, ul { margin: 0; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  /* ---------- top bar ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .top__id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .wordmark { flex: none; font-size: 18px; line-height: 1; font-weight: 700; letter-spacing: .2em; color: var(--ink); }
+  .top h1 { font-size: 16px; line-height: 1.4; font-weight: 600; }
+  .top p { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .top__actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 8px; background: var(--panel); color: var(--ink); font: 600 14px/1.2 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .btn--primary { background: var(--ink); color: #ffffff; }
+  .btn--ghost { min-width: 44px; padding: 0 12px; border-color: transparent; color: var(--red); }
+
+  /* ---------- subject / preheader ---------- */
+  .meta { display: grid; gap: 6px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .meta__row { display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+  .meta__label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .meta__value { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+
+  /* ---------- toolbar ---------- */
+  .toolbar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .seg { display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+  .seg__btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: 600 14px/1.2 var(--font); cursor: pointer; }
+  .seg__btn[aria-pressed="true"] { background: var(--ink); color: #ffffff; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: 600 14px/1.2 var(--font); cursor: pointer; }
+  .toggle__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .toggle[aria-checked="true"] .toggle__dot { background: var(--red); }
+  .toggle[hidden] { display: none; }
+  .toolbar__status { flex: 0 1 auto; min-width: 0; min-height: 22px; margin-left: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .toolbar__status--flash { color: var(--ink); font-weight: 600; }
+  .toolbar__hint { flex-basis: 100%; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+  /* ---------- preview stage ---------- */
+  .stage { position: relative; height: min(68vh, 760px); min-height: 400px; display: flex; justify-content: center; align-items: flex-start; overflow-x: auto; overflow-y: hidden; background: var(--bg); }
+  .stage--wide { justify-content: flex-start; }
+  .sizer { position: relative; flex: none; width: min(600px, 100%); height: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(28, 27, 27, .08), 0 12px 32px rgba(28, 27, 27, .14); outline: 1px solid rgba(28, 27, 27, .12); }
+  .sizer--wide { border-radius: 0; }
+  .sizer--mo { border-radius: 22px; }
+  .frame { position: absolute; top: 0; left: 0; display: block; border: 0; background: #ffffff; }
+  .nojs { position: absolute; inset: 16px; font-size: 14px; line-height: 1.6; }
+  .nojs a { color: var(--red); }
+
+  /* ---------- notes ---------- */
+  .notes { padding: 24px; background: var(--panel); border-top: 1px solid var(--line); }
+  .notes h2 { margin-bottom: 10px; font-size: 14px; line-height: 1.5; font-weight: 700; letter-spacing: .06em; }
+  .notes section + section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .notes ul { padding-left: 18px; }
+  .notes li { margin-bottom: 8px; font-size: 14px; line-height: 1.65; }
+  .notes li:last-child { margin-bottom: 0; }
+  .notes li::marker { color: var(--red); }
+  .notes b { font-weight: 600; }
+  .notes .alt { color: var(--muted); }
+
+
+  @media (max-width: 719px) {
+    .top, .meta, .toolbar, .notes { padding-left: 16px; padding-right: 16px; }
+    .top__id { width: 100%; }
+    .top__actions { width: 100%; justify-content: flex-start; }
+    .meta__row { grid-template-columns: minmax(0, 1fr) auto; }
+    .meta__label { grid-column: 1 / -1; }
+    .toolbar__status { margin-left: auto; }
+    .stage { height: 64vh; min-height: 360px; }
+  }
+  @media (min-width: 1100px) {
+    html, body { height: 100%; }
+    body { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); overflow: hidden; }
+    .top { order: 1; } .meta { order: 2; border-top: 0; } .toolbar { order: 3; } .workspace { order: 4; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+    .stage { height: auto; min-height: 0; padding: 24px; }
+    .notes { min-height: 0; overflow-y: auto; border-top: 0; border-left: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__id">
+    <span class="wordmark">KINGYM</span>
+    <div>
+      <h1>Waitlist 欢迎邮件 · 方案 2</h1>
+      <p>创始人 / 研发团队纯文本信</p>
+    </div>
+  </div>
+  <div class="top__actions">
+    <button class="btn btn--primary" id="copyHtml" type="button">复制邮件 HTML 源码</button>
+    <a class="btn" href="email.html" target="_blank" rel="noopener">新窗口打开纯邮件</a>
+  </div>
+</header>
+
+<section class="meta" aria-label="推荐的 Subject Line 与 Preheader">
+  <div class="meta__row">
+    <span class="meta__label">Subject Line</span>
+    <span class="meta__value" id="subjectText">Why pre-orders don't open until May</span>
+    <button class="btn btn--ghost" type="button" data-copy="subject">复制</button>
+  </div>
+  <div class="meta__row">
+    <span class="meta__label">Preheader</span>
+    <span class="meta__value" id="preheaderText">A short, honest note from the team building Smart Gym Atlas and Smart Dumbbell SD60 — plus two quick questions we’d love you to reply to.</span>
+    <button class="btn btn--ghost" type="button" data-copy="preheader">复制</button>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="seg" role="group" aria-label="预览视口">
+    <button class="seg__btn" type="button" data-mode="pc" aria-pressed="true">PC 桌面 · 600px</button>
+    <button class="seg__btn" type="button" data-mode="mo" aria-pressed="false">MO 手机 · 390px</button>
+  </div>
+  <button class="toggle" id="sampleToggle" type="button" role="switch" aria-checked="true" aria-label="示例数据：把姓名与退订占位符替换为示例值" hidden><span class="toggle__dot" aria-hidden="true"></span>示例数据</button>
+  <span class="toolbar__status" id="status" role="status" aria-live="polite"></span>
+  <span class="toolbar__hint" id="modeHint" hidden>浏览器不允许本页直接读取 email.html：预览改为直接加载；点「复制邮件 HTML 源码」时请选择一次 email.html。</span>
+</div>
+
+<main class="workspace">
+  <section class="stage" id="stage" aria-label="邮件预览">
+    <div class="sizer" id="sizer">
+      <iframe class="frame" id="frame" title="邮件预览：email.html"></iframe>
+      <noscript><p class="nojs">预览需要启用 JavaScript，也可以直接打开 <a href="email.html">email.html</a>。</p></noscript>
+    </div>
+  </section>
+
+  <aside class="notes" aria-label="高送达率设计说明与发送前检查">
+    <section>
+      <h2>高送达率设计说明</h2>
+      <ul>
+        <li><b>零图片、零卡片。</b>全文只有 5 个链接，文件十余 KB，远低于 Gmail 102 KB 的截断线；文本占比高，不像营销模板。</li>
+        <li><b>纯 table + 内联样式。</b>600px 单列，不依赖媒体查询；即使发送平台剥离 <code>&lt;style&gt;</code>，375px 下仍可正常阅读。Outlook 桌面端用 MSO 条件注释固定 600px。</li>
+        <li><b>隐藏 Preheader。</b>与背景同色并用零宽字符填充，防止正文串进收件箱摘要。</li>
+        <li><b>避开触发词。</b>没有 free / discount / $ / 限时 / 100% 这类促销词，没有表情符号和大段大写。</li>
+        <li><b>主 CTA 是「回复」。</b>两个 mailto 快捷回复预填主题与正文，把互动留在收件箱里。</li>
+        <li><b>可读性。</b>正文 <code>#1c1b1b</code>、次要文字 <code>#5b5956</code>、品牌红 <code>#b8262b</code>，对比度均 ≥ 4.5:1；所有链接热区 ≥ 44px。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>发送前检查</h2>
+      <ul>
+        <li><b>发件人。</b>显示名建议用真实的创始人 / 研发负责人姓名 + KINGYM，签名档同步替换；不要虚构姓名。</li>
+        <li><b>Reply-To。</b>文案写明会认真阅读回复，Reply-To 应指向有人值守的邮箱，例如 <code>marketing@kingym.com</code>。</li>
+        <li><b>待填占位符。</b><code>{{ first_name|default:'there' }}</code>、<code>{{ unsubscribe_url }}</code>、<code>[Early-Bird Benefit TBD]</code>、<code>[Company Mailing Address TBD]</code>（需填真实邮寄地址）。</li>
+        <li><b>平台标签。</b>Klaviyo 与 Shopify Email 的姓名 / 退订标签写法不同，粘贴后以平台提示为准；官网链接里的 <code>utm_source</code> 也按发送平台修改。</li>
+        <li><b>价格。</b>5 月售价与折扣尚未确定，发送前不要补充任何金额或折扣数字。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>备选 Subject Line</h2>
+      <ul>
+        <li>Why pre-orders don't open until May <span class="alt">（推荐 · 35 字符）</span></li>
+        <li>A note from the KINGYM hardware team</li>
+        <li>Two questions from the KINGYM team</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<input type="file" id="filePick" accept=".html,text/html" hidden>
+
+<script>
+(function () {
+  var EMAIL_FILE = 'email.html';
+  var TOKEN_NAME = "{{ first_name|default:'there' }}";
+  var TOKEN_UNSUB = '{{ unsubscribe_url }}';
+  var MAX_FRAME_H = 1800;
+
+  var stage = document.getElementById('stage');
+  var sizer = document.getElementById('sizer');
+  var frame = document.getElementById('frame');
+  var statusEl = document.getElementById('status');
+  var modeHint = document.getElementById('modeHint');
+  var filePick = document.getElementById('filePick');
+  var sampleToggle = document.getElementById('sampleToggle');
+  var subjectText = document.getElementById('subjectText');
+  var preheaderText = document.getElementById('preheaderText');
+
+  var state = { mode: 'pc', sample: true, source: null };
+  var pendingCopy = false;
+  var statusTimer = null;
+  var zoomText = '';
+  var statusHold = false;
+
+  // Copy feedback is shown in a reserved slot in the top toolbar. Nothing floats above the mail preview,
+  // so a message can never cover or intercept a reply or unsubscribe link inside the email.
+  function setStatus(text, flash) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle('toolbar__status--flash', !!flash);
+  }
+
+  function flashStatus(message) {
+    clearTimeout(statusTimer);
+    statusHold = true;
+    setStatus(message, true);
+    statusTimer = setTimeout(function () { statusHold = false; setStatus(zoomText, false); }, 2800);
+  }
+
+  function decode(text) {
+    var t = document.createElement('textarea');
+    t.innerHTML = text;
+    return t.value.replace(/\s+/g, ' ').trim();
+  }
+
+  // Subject and preview text live in email.html; read them back so the two files cannot drift.
+  function syncMeta() {
+    var title = /<title>([^<]*)<\/title>/i.exec(state.source);
+    var pre = /<div[^>]*id="preheader"[^>]*>([\s\S]*?)<\/div>/i.exec(state.source);
+    if (title) subjectText.textContent = decode(title[1]);
+    if (pre) preheaderText.textContent = decode(pre[1]);
+  }
+
+  function render() {
+    if (state.source === null) {
+      frame.removeAttribute('srcdoc');
+      if (frame.getAttribute('src') !== EMAIL_FILE) frame.src = EMAIL_FILE;
+      sampleToggle.hidden = true;
+      return;
+    }
+    sampleToggle.hidden = false;
+    frame.srcdoc = state.sample
+      ? state.source.split(TOKEN_NAME).join('Sam').split(TOKEN_UNSUB).join('#')
+      : state.source;
+  }
+
+  // The chosen viewport (600px or 390px) always renders at 1:1, so hit areas keep their real size.
+  // When it is wider than the stage, the stage scrolls sideways instead of scaling the mail down.
+  function layout() {
+    var isPc = state.mode === 'pc';
+    var cs = getComputedStyle(stage);
+    var availW = Math.max(0, stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    var frameW = isPc ? 600 : Math.min(390, availW);
+    var scrolls = frameW > availW;
+    if (!scrolls) stage.scrollLeft = 0;
+    stage.classList.toggle('stage--wide', scrolls);
+    // measured after the scrollbar state is known: a classic scrollbar takes height away
+    var availH = Math.max(0, stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+    var frameH = Math.min(MAX_FRAME_H, availH);
+    frame.style.width = frameW + 'px';
+    frame.style.height = frameH + 'px';
+    sizer.style.width = frameW + 'px';
+    sizer.style.height = frameH + 'px';
+    sizer.classList.toggle('sizer--mo', !isPc);
+    sizer.classList.toggle('sizer--wide', scrolls);
+    zoomText = scrolls
+      ? '视口 ' + frameW + 'px · 1:1，预览框内可左右滑动'
+      : '视口 ' + frameW + ' × ' + frameH + 'px · 100%';
+    if (!statusHold) setStatus(zoomText, false);
+  }
+
+  function copyText(text) {
+    function legacy() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(); });
+    }
+    return Promise.resolve(legacy());
+  }
+
+  function copyHtml() {
+    var bytes = new Blob([state.source]).size;
+    return copyText(state.source).then(function (ok) {
+      flashStatus(ok ? '已复制邮件源码 · ' + (bytes / 1024).toFixed(1) + ' KB' : '复制失败，请手动复制');
+    });
+  }
+
+  document.getElementById('copyHtml').addEventListener('click', function () {
+    if (state.source !== null) { copyHtml(); return; }
+    pendingCopy = true; // file:// pages may not read local files: ask for the file once
+    filePick.click();
+  });
+
+  filePick.addEventListener('change', function () {
+    var file = filePick.files && filePick.files[0];
+    filePick.value = '';
+    if (!file) { pendingCopy = false; return; }
+    file.text().then(function (text) {
+      state.source = text;
+      syncMeta();
+      render();
+      if (pendingCopy) { pendingCopy = false; copyHtml(); }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') === 'subject' ? subjectText.textContent : preheaderText.textContent;
+      copyText(text).then(function (ok) {
+        flashStatus(ok ? '已复制' + (btn.getAttribute('data-copy') === 'subject' ? ' Subject Line' : ' Preheader') : '复制失败，请手动复制');
+      });
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.seg__btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      Array.prototype.forEach.call(document.querySelectorAll('.seg__btn'), function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      layout();
+    });
+  });
+
+  sampleToggle.addEventListener('click', function () {
+    state.sample = !state.sample;
+    sampleToggle.setAttribute('aria-checked', String(state.sample));
+    render();
+  });
+
+  window.addEventListener('resize', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(stage);
+
+  layout();
+
+  // file:// pages may not read local files: load the live email.html straight into the frame instead.
+  if (location.protocol === 'file:') {
+    modeHint.hidden = false;
+    render();
+    return;
+  }
+  fetch(EMAIL_FILE, { cache: 'no-store' })
+    .then(function (res) { if (!res.ok) throw new Error(String(res.status)); return res.text(); })
+    .then(function (text) { state.source = text; syncMeta(); render(); })
+    .catch(function () {
+      modeHint.hidden = false;
+      render();
+      flashStatus('未能读取 ' + EMAIL_FILE);
+    });
+})();
+</script>
+</body>
+</html>

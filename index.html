@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fafaf9">
+  <title>KINGYM · Waitlist 欢迎邮件</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./preview.css">
+  <script src="./preview.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img alt="KINGYM" src="emails/v5-repetition/assets/kingym.png" width="132" height="11">
+      <span>Waitlist 欢迎邮件</span>
+      <b>切换方案</b>
+    </div>
+    <nav aria-label="切换方案">
+      <span>切换方案</span>
+      <a href="#v1" aria-label="方案 01 优先预售" title="方案 01 · 优先预售" data-folder="v1-founding-priority" data-name="优先预售">01</a>
+      <a href="#v2" aria-label="方案 02 团队来信" title="方案 02 · 团队来信" data-folder="v2-founder-letter" data-name="团队来信">02</a>
+      <a href="#v3" aria-label="方案 03 早鸟权益与月度预告" title="方案 03 · 早鸟权益与月度预告" data-folder="v3-insider-drops" data-name="早鸟权益与月度预告">03</a>
+      <a href="#v4" aria-label="方案 04 从动作开始" title="方案 04 · 从动作开始" data-folder="v4-form" data-name="从动作开始">04</a>
+      <a href="#v5" aria-label="方案 05 重复的力量" title="方案 05 · 重复的力量" data-folder="v5-repetition" data-name="重复的力量">05</a>
+    </nav>
+  </header>
+  <main>
+    <aside aria-label="收件箱文案">
+      <p id="number"></p>
+      <h1 aria-live="polite"></h1>
+      <dl>
+        <dt>邮件主题</dt>
+        <dd id="subject" lang="en"></dd>
+        <dt>收件箱预览</dt>
+        <dd id="preheader" lang="en"></dd>
+      </dl>
+      <div class="links">
+        <button type="button" id="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.5 0l4-4a4.6 4.6 0 0 0-6.5-6.5l-2.3 2.3M14 10.5a4.5 4.5 0 0 0-6.5 0l-4 4A4.6 4.6 0 0 0 10 21l2.3-2.3"/></svg>
+          复制方案链接
+        </button>
+        <a id="original" target="_blank" rel="noopener">原版预览
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+      </div>
+      <input id="share-url" readonly aria-label="当前方案链接" hidden>
+    </aside>
+    <section aria-label="邮件效果">
+      <div class="toolbar">
+        <div class="mode" role="group" aria-label="邮件预览宽度">
+          <button type="button" data-width="390" aria-pressed="true" title="手机 390px">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>手机
+          </button>
+          <button type="button" data-width="600" aria-pressed="false" title="桌面 600px">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1.8"/><path d="M12 17v4M8 21h8"/></svg>桌面
+          </button>
+        </div>
+        <div class="actions">
+          <button type="button" id="motion" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="m6 4 13 8-13 8Z"/></svg>
+            <span>静态图</span>
+          </button>
+          <a id="raw" target="_blank" rel="noopener" title="单独打开邮件正文">纯邮件
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H4v15h15v-5M11 13 21 3M12 3h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+      <div id="stage" aria-busy="true"></div>
+      <p id="error" role="alert" hidden>邮件加载失败，请刷新或打开原版预览。</p>
+    </section>
+  </main>
+  <div role="status" id="notice" hidden></div>
+  <noscript>请开启 JavaScript 查看方案，或直接打开
+    <a href="emails/v1-founding-priority/">01</a>
+    <a href="emails/v2-founder-letter/">02</a>
+    <a href="emails/v3-insider-drops/">03</a>
+    <a href="emails/v4-form/">04</a>
+    <a href="emails/v5-repetition/">05</a>
+  </noscript>
+</body>
+</html>
