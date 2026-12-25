@@ -10,7 +10,7 @@
 | 02 | [团队来信](https://wekobear.github.io/kinggym/#v2) | [Founder Letter](emails/v2-founder-letter/email.html) |
 | 03 | [早鸟权益与月度预告](https://wekobear.github.io/kinggym/#v3) | [Insider Drops](emails/v3-insider-drops/email.html) |
 | 04 | [从动作开始](https://wekobear.github.io/kinggym/#v4) | [Form](emails/v4-form/email.html) |
-| 05 | [薄布揭幕](https://wekobear.github.io/kinggym/#v5) | [Strength takes shape](emails/v5-reveal/email.html) |
+| 05 | [薄布揭幕 · SD60 与 Atlas](https://wekobear.github.io/kinggym/#v5) | [You're on the list](emails/v5-reveal/email.html) |
 
 这些是设计预览稿，未连接邮件发送平台。各方案保留创作时的文案与占位符，预售时间、权益和邀请信息均以最终公告为准。
 
